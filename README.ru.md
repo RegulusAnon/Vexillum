@@ -1,5 +1,7 @@
 # Vexillum · Редактор флагов
 
+**[Открыть Vexillum онлайн](https://regulusanon.github.io/Vexillum/ru/)** · GitHub Pages
+
 Редактор флагов с 1385 автономными шаблонами.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

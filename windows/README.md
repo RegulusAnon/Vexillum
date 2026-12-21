@@ -1,5 +1,7 @@
 # Vexillum for Windows x64
 
+**[Open Vexillum online](https://regulusanon.github.io/Vexillum/en/)** · GitHub Pages
+
 Download [Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) and open it on Windows 10 or 11 x64. The executable is unsigned. No installer or administrator privileges are needed.
 
 The editor and catalog run offline. The native window uses Microsoft Edge WebView2. If initialization fails, the launcher opens the embedded HTML in your default browser. The app stores its files, notices and WebView2 profile in `%LOCALAPPDATA%\Vexillum`. Browser history and desktop projects use separate storage. Save JSON copies before moving between them or deleting this folder.

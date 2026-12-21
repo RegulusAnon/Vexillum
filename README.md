@@ -1,5 +1,7 @@
 # Vexillum · 6 idiomas
 
+**[Abrir o Vexillum online](https://regulusanon.github.io/Vexillum/pt/)** · GitHub Pages
+
 Editor de bandeiras com 1.385 modelos offline.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

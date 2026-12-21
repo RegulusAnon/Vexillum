@@ -1,5 +1,7 @@
 # Vexillum · Atelier de drapeaux
 
+**[Ouvrir Vexillum en ligne](https://regulusanon.github.io/Vexillum/fr/)** · GitHub Pages
+
 Éditeur de drapeaux avec 1 385 modèles hors ligne.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

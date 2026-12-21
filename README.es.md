@@ -1,5 +1,7 @@
 # Vexillum · Estudio de banderas
 
+**[Abrir Vexillum en línea](https://regulusanon.github.io/Vexillum/es/)** · GitHub Pages
+
 Editor de banderas con 1385 plantillas sin conexión.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)
