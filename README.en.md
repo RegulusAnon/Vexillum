@@ -2,6 +2,8 @@
 
 **[Open Vexillum online](https://regulusanon.github.io/Vexillum/en/)** · GitHub Pages
 
+Open **Symbols** and search 41 designs in seven categories. Select one to add a layer and edit its color, size and rotation. Projects with symbols require Vexillum 1.1 or later.
+
 Flag editor with 1,385 offline templates.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

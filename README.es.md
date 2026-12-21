@@ -2,6 +2,8 @@
 
 **[Abrir Vexillum en línea](https://regulusanon.github.io/Vexillum/es/)** · GitHub Pages
 
+En **Símbolos**, busca entre 41 diseños de siete categorías. Elige uno para crear una capa y ajustar su color, tamaño y rotación. Estos proyectos requieren Vexillum 1.1 o posterior.
+
 Editor de banderas con 1385 plantillas sin conexión.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

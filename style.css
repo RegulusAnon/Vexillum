@@ -1096,3 +1096,25 @@ kbd {
     scroll-snap-align: start;
   }
 }
+
+/* Vector symbol browser */
+dialog:has(#sigGrid) {width:min(880px,96vw)}
+.sigBar {display:flex;align-items:center;gap:14px}
+.sigBar input {flex:1;min-width:0;padding:11px}
+#sigCount {white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#sigFilters {display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#sigFilters button {margin:0;border:1px solid var(--line);padding:7px 12px;border-radius:22px;white-space:normal;height:auto}
+#sigFilters [aria-pressed=true] {background:var(--accent);color:var(--panel)}
+#sigGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;height:49dvh;overflow:auto;align-content:start;scrollbar-color:var(--line) transparent}
+#sigGrid button {margin:0;display:flex;flex-direction:column;gap:9px;justify-content:start;align-items:center;padding:12px 6px 5px;background:#202234;color:#ececf6;height:auto;white-space:normal;border-radius:12px}
+#sigGrid svg {width:76px;transition:transform .18s}
+#sigGrid button:is(:hover,:focus-visible) {background:#343052;border-color:#afa0ff}
+#sigGrid button:hover svg {transform:scale(1.06)}
+#sigGrid span {min-height:34px;font-size:12px;line-height:1.3}
+#sigGrid p {grid-column:1/-1;text-align:center}
+@media(max-width:600px),(max-height:600px){
+  #sigFilters {flex-wrap:nowrap;overflow:auto;padding-bottom:6px}
+  #sigFilters button {flex:none}
+  #sigGrid {grid-template-columns:repeat(3,minmax(0,1fr));height:50dvh}
+  #sigGrid svg {width:60px}
+}

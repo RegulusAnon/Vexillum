@@ -2,6 +2,8 @@
 
 **[Ouvrir Vexillum en ligne](https://regulusanon.github.io/Vexillum/fr/)** · GitHub Pages
 
+Dans **Symboles**, cherchez parmi 41 motifs répartis en sept catégories. Sélectionnez un motif pour créer un calque et régler sa couleur, sa taille et sa rotation. Ces projets nécessitent Vexillum 1.1 ou une version ultérieure.
+
 Éditeur de drapeaux avec 1 385 modèles hors ligne.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

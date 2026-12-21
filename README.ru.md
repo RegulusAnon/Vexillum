@@ -2,6 +2,8 @@
 
 **[Открыть Vexillum онлайн](https://regulusanon.github.io/Vexillum/ru/)** · GitHub Pages
 
+В разделе **Символы** доступен 41 рисунок в семи категориях. Выберите рисунок, чтобы добавить слой и настроить цвет, размер и поворот. Для таких проектов требуется Vexillum 1.1 или новее.
+
 Редактор флагов с 1385 автономными шаблонами.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

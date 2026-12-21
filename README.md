@@ -2,6 +2,8 @@
 
 **[Abrir o Vexillum online](https://regulusanon.github.io/Vexillum/pt/)** · GitHub Pages
 
+Em **Símbolos**, pesquise 41 desenhos em sete categorias. Clique em um para criar uma camada e ajustar cor, tamanho e rotação. Projetos com símbolos exigem o Vexillum 1.1 ou posterior.
+
 Editor de bandeiras com 1.385 modelos offline.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

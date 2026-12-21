@@ -2,6 +2,8 @@
 
 **[افتح Vexillum عبر الإنترنت](https://regulusanon.github.io/Vexillum/ar/)** · GitHub Pages
 
+في قسم **رموز**، ابحث بين ٤١ تصميمًا في سبع فئات. اختر رمزًا لإضافة طبقة وضبط اللون والحجم والدوران. تتطلب هذه المشاريع إصدار Vexillum 1.1 أو أحدث.
+
 محرر أعلام مع ١٣٨٥ قالبًا متاحًا دون اتصال.
 
 [Windows x64 · Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) · [WebView2 / Build](windows/README.md)

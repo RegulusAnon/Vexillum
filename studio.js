@@ -77,7 +77,9 @@ const navy = '#102957',
   teal = '#10aeaa',
   white = '#ffffff',
   red = '#e84153';
+$('#symbolTotal').textContent = symbols.size;
 const labels = {
+  ...symbolLabels,
   field: 'Campo',
   h: 'Horizontal',
   v: 'Vertical',
@@ -213,6 +215,7 @@ function pathData(nodes) {
   return 'M' + nodes.map((x) => x.join(' ')).join('L');
 }
 function shape(l) {
+  if (symbols.has(l.type)) return symbolArt(l.type, l.color);
   switch (l.type) {
     case 'ink':
       return l.empty
@@ -584,6 +587,10 @@ function add(t, src) {
     h,
     { angle: t === 'd' ? (-Math.atan(p.a / p.b) * 180) / Math.PI : 0 },
   );
+  if (symbols.has(t)) {
+    l.color = symbols.get(t).color || gold;
+    l.w = l.h = Math.min(46, 76 * p.b / p.a);
+  }
   if (src) l.src = src;
   if (t === 'field') {
     let index = p.layers.findLastIndex((item) => item.type === 'field') + 1;

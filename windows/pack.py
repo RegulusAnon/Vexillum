@@ -14,7 +14,7 @@ if '--pack' in sys.argv:
 def read(name):
  return (root/name).read_text(encoding='utf8')
 s=read('index.html').replace('<link rel="stylesheet" href="style.css" />','<style>'+read('style.css')+'</style>')
-for name in ['vendor/fflate.js','catalog.js','translations.js','locale.js','flags.js','parts.js','studio.js','export.js','tools.js']:
+for name in ['vendor/fflate.js','catalog.js','translations.js','locale.js','flags.js','parts.js','symbols.js','studio.js','export.js','tools.js']:
  code=read(name)
  assert '</script' not in code.lower()
  s=s.replace(f'<script src="{name}"></script>','<script>'+code+'</script>')
