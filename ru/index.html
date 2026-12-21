@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru" data-language="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Vexillum • Estúdio de bandeiras</title>
+  <link rel="stylesheet" href="../style.css" />
+  <header>
+    <strong
+      ><svg viewBox="0 0 36 36" width="35">
+        <path fill="#9286ff" d="M3 7Q11 1 20 6T34 5L29 14Q22 18 15 13T3 15Z" />
+        <path
+          fill="#6554ff"
+          d="M3 17Q9 12 16 16T29 17L24 25Q18 27 12 23T3 25Z"
+        />
+        <path stroke="#b7acff" stroke-width="3" d="M4 8V33" /></svg
+      >Vexillum</strong
+    >
+    <button id="file" onclick="files()">Arquivo <i data-i="down"></i></button>
+    <div class="title">
+      <input id="name" maxlength="60" aria-label="Nome do projeto" /><i
+        data-i="edit"
+      ></i>
+    </div>
+    <select id="language" aria-label="Idioma" title="Idioma" dir="ltr">
+      <option value="pt">Português</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="ru">Русский</option>
+      <option value="es">Español</option>
+      <option value="ar">العربية</option>
+    </select>
+    <button onclick="theme()" title="Alternar tema">
+      <i data-i="moon"></i>
+    </button>
+    <button class="border" onclick="save()" title="Salvar projeto JSON">
+      <i data-i="save"></i><span>Salvar</span>
+    </button>
+    <button class="primary" onclick="exportsUI()">
+      <i data-i="download"></i>Exportar
+    </button>
+  </header>
+  <main>
+    <aside id="left">
+      <nav>
+        <button id="elements" onclick="libraryUI(false)">Elementos</button
+        ><button id="models" onclick="libraryUI(true)">Modelos</button>
+      </nav>
+      <div class="catalogEntry">
+        <button class="wide" onclick="openFlags()">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M4 22V4Q8 1 13 4T21 4V15Q17 18 13 15T4 15" /></svg
+          >Bandeiras <small id="flagTotal"></small>
+        </button>
+      </div>
+      <div id="library"></div>
+    </aside>
+    <section>
+      <div class="tools">
+        <button title="Desfazer" id="undo" onclick="travel(back, forward)">
+          <i data-i="undo"></i></button
+        ><button title="Refazer" id="redo" onclick="travel(forward, back)">
+          <i data-i="redo"></i></button
+        ><em></em>
+        <select id="ratio" aria-label="Proporção altura por largura"></select
+        ><b></b>
+        <button onclick="wiki()" title="Wikibox">
+          <i data-i="wiki"></i>Wikibox</button
+        ><button onclick="preview()" title="Visualizar">
+          <i data-i="eye"></i>
+        </button>
+      </div>
+      <div id="rail"></div>
+      <div id="contextBar" hidden></div>
+      <div id="stage" tabindex="0"><div id="board"></div></div>
+      <div class="float">
+        <button id="pointer" title="Selecionar" onclick="panMode(false)">
+          <i data-i="pointer"></i></button
+        ><button id="hand" title="Mover tela" onclick="panMode(true)">
+          <i data-i="hand"></i></button
+        ><em></em
+        ><button id="grid" title="Grade e encaixe" onclick="toggleGrid()">
+          <i data-i="grid"></i></button
+        ><em></em><button onclick="scale(-0.1)" title="Diminuir">−</button
+        ><button id="zoom" onclick="fit()">100%</button
+        ><button onclick="scale(0.1)" title="Aumentar">+</button
+        ><button onclick="fit()" title="Ajustar à tela">
+          <i data-i="fit"></i>
+        </button>
+      </div>
+      <footer><span id="status"></span><b></b>Powered by Pantheon Team</footer>
+    </section>
+    <aside id="right">
+      <h2>
+        <i data-i="layers"></i>Camadas <small id="count"></small><b></b
+        ><button onclick="duplicate()" title="Duplicar">
+          <i data-i="copy"></i></button
+        ><button onclick="removeLayer()" title="Excluir">
+          <i data-i="trash"></i>
+        </button>
+      </h2>
+      <div id="layers"></div>
+      <div id="props"></div>
+    </aside>
+  </main>
+  <div id="mobile">
+    <button onclick="panel('left')">＋ Elementos</button
+    ><button onclick="panel('')">Editor</button
+    ><button onclick="panel('right')">Camadas</button>
+  </div>
+  <dialog>
+    <h2>
+      <span id="heading"></span><b></b
+      ><button onclick="modal.close()" aria-label="Fechar">✕</button>
+    </h2>
+    <article></article>
+  </dialog>
+  <input
+    type="file"
+    hidden
+    id="upload"
+    accept="image/svg+xml,image/png,image/jpeg,image/webp"
+  /><input type="file" hidden id="open" accept=".json" /><output
+    hidden
+  ></output>
+  <script src="../vendor/fflate.js"></script>
+  <script src="../catalog.js"></script>
+  <script src="../translations.js"></script>
+  <script src="../locale.js"></script>
+  <script src="../flags.js"></script>
+  <script src="../parts.js"></script>
+  <script src="../studio.js"></script>
+  <script src="../export.js"></script>
+  <script src="../tools.js"></script>
+</html>
