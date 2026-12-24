@@ -74,7 +74,9 @@
         ><em></em>
         <select id="ratio" aria-label="Proporção altura por largura"></select
         ><b></b>
-        <button onclick="wiki()" title="Wikibox">
+        <button id="realSize" class="border" onclick="workshop()" title="Tamanho real">
+          <i data-i="ruler"></i><span>Tamanho real</span><small id="realTag" dir="ltr"></small></button
+        ><button onclick="wiki()" title="Wikibox">
           <i data-i="wiki"></i>Wikibox</button
         ><button onclick="preview()" title="Visualizar">
           <i data-i="eye"></i>
@@ -91,6 +93,8 @@
         ><em></em
         ><button id="grid" title="Grade e encaixe" onclick="toggleGrid()">
           <i data-i="grid"></i></button
+        ><button id="rulers" title="Réguas" onclick="toggleRulers()">
+          <i data-i="ruler"></i></button
         ><em></em><button onclick="scale(-0.1)" title="Diminuir">−</button
         ><button id="zoom" onclick="fit()">100%</button
         ><button onclick="scale(0.1)" title="Aumentar">+</button
@@ -134,13 +138,22 @@
     hidden
   ></output>
   <script src="../vendor/fflate.js"></script>
+  <script src="../vendor/clipper.js"></script>
   <script src="../catalog.js"></script>
   <script src="../translations.js"></script>
   <script src="../locale.js"></script>
   <script src="../flags.js"></script>
   <script src="../parts.js"></script>
   <script src="../symbols.js"></script>
+  <script src="../vector.js"></script>
   <script src="../studio.js"></script>
   <script src="../export.js"></script>
   <script src="../tools.js"></script>
+  <script src="../pen.js"></script>
+  <script src="../geometry.js"></script>
+  <script src="../pdf.js"></script>
+  <script src="../production.js"></script>
+  <script src="../workshop.js"></script>
+  <script src="../scene.js"></script>
+  <script src="../boot.js"></script>
 </html>

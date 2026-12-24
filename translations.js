@@ -1095,3 +1095,182 @@ Object.assign(lexicon, {
     'تحديد الكل',
   ],
 });
+// 1.2: curves, real size and production files. pt|en|fr|ru|es|ar
+for (const line of `
+Caneta de curvas|Curve pen|Plume de courbes|Перо для кривых|Pluma de curvas|قلم المنحنيات
+Editar nós|Edit nodes|Modifier les nœuds|Правка узлов|Editar nodos|تحرير العقد
+Lápis|Pencil|Crayon|Карандаш|Lápiz|قلم رصاص
+Medir|Measure|Mesurer|Измерить|Medir|قياس
+Clique para retas, arraste para curvas|Click for lines, drag for curves|Cliquez pour une droite, glissez pour une courbe|Щелчок: прямая, перетаскивание: кривая|Clic para rectas, arrastra para curvas|انقر للخطوط المستقيمة واسحب للمنحنيات
+Fechar forma|Close shape|Fermer la forme|Замкнуть фигуру|Cerrar forma|إغلاق الشكل
+Terminar linha|Finish line|Terminer la ligne|Закончить линию|Terminar línea|إنهاء الخط
+Tamanho real|Real size|Taille réelle|Реальный размер|Tamaño real|الحجم الحقيقي
+Réguas|Rulers|Règles|Линейки|Reglas|المساطر
+Canto ou curva no nó|Corner or curve at node|Angle ou courbe au nœud|Угол или кривая в узле|Esquina o curva en el nodo|زاوية أو منحنى عند العقدة
+Volte ao pano retangular antes de cortar.|Return to a rectangular cloth before cropping.|Revenez au tissu rectangulaire avant de recadrer.|Перед обрезкой верните прямоугольное полотнище.|Vuelve al paño rectangular antes de recortar.|عُد إلى القماش المستطيل قبل القص.
+Termine perto do início para fechar a forma|End near the start to close the shape|Terminez près du début pour fermer la forme|Закончите у начала, чтобы замкнуть фигуру|Termina cerca del inicio para cerrar la forma|انتهِ قرب البداية لإغلاق الشكل
+Arraste para medir no tamanho real|Drag to measure at real size|Faites glisser pour mesurer en taille réelle|Протяните, чтобы измерить в реальном размере|Arrastra para medir a tamaño real|اسحب للقياس بالحجم الحقيقي
+Esta camada ainda não é uma curva|This layer is not a curve yet|Ce calque n’est pas encore une courbe|Этот слой ещё не кривая|Esta capa aún no es una curva|هذه الطبقة ليست منحنى بعد
+Converter em curvas|Convert to curves|Convertir en courbes|Преобразовать в кривые|Convertir en curvas|تحويل إلى منحنيات
+Duplo clique na linha cria um nó|Double-click the line to add a node|Double-cliquez sur la ligne pour ajouter un nœud|Двойной щелчок по линии добавляет узел|Doble clic en la línea crea un nodo|انقر مرتين على الخط لإضافة عقدة
+Canto ou curva|Corner or curve|Angle ou courbe|Угол или кривая|Esquina o curva|زاوية أو منحنى
+Excluir nó|Delete node|Supprimer le nœud|Удалить узел|Eliminar nodo|حذف العقدة
+Abrir ou fechar|Open or close|Ouvrir ou fermer|Разомкнуть или замкнуть|Abrir o cerrar|فتح أو إغلاق
+Nome de fonte inválido.|Invalid font name.|Nom de police non valide.|Недопустимое название шрифта.|Nombre de fuente no válido.|اسم الخط غير صالح.
+Preencher|Fill|Remplir|Заливка|Rellenar|تعبئة
+Contorno|Outline|Contour|Контур|Contorno|حد خارجي
+Cor do contorno|Outline color|Couleur du contour|Цвет контура|Color del contorno|لون الحد
+Espessura|Thickness|Épaisseur|Толщина|Grosor|السماكة
+Cantos arredondados|Rounded corners|Angles arrondis|Скруглённые углы|Esquinas redondeadas|زوايا مستديرة
+Outra fonte instalada|Another installed font|Autre police installée|Другой установленный шрифт|Otra fuente instalada|خط آخر مثبت
+Medidas reais|Real measurements|Mesures réelles|Реальные размеры|Medidas reales|القياسات الحقيقية
+Centro X|Center X|Centre X|Центр X|Centro X|المركز X
+Centro Y|Center Y|Centre Y|Центр Y|Centro Y|المركز Y
+Corpo|Font size|Corps|Кегль|Cuerpo|حجم الخط
+Espelhar|Mirror|Miroir|Отразить|Reflejar|عكس أفقي
+Inverter|Flip|Retourner|Перевернуть|Invertir|قلب رأسي
+Usar como formato do pano|Use as cloth shape|Utiliser comme forme du tissu|Сделать формой полотнища|Usar como forma del paño|استخدام كشكل للقماش
+Esta camada não pode virar curvas.|This layer cannot become curves.|Ce calque ne peut pas être converti en courbes.|Этот слой нельзя преобразовать в кривые.|Esta capa no puede convertirse en curvas.|لا يمكن تحويل هذه الطبقة إلى منحنيات.
+Fotos e imagens não viram curvas.|Photos and pictures cannot become curves.|Les photos et images ne deviennent pas des courbes.|Фотографии и изображения не преобразуются в кривые.|Las fotos e imágenes no se convierten en curvas.|لا تتحول الصور إلى منحنيات.
+Desenho complexo demais para converter.|Artwork too complex to convert.|Dessin trop complexe à convertir.|Рисунок слишком сложен для преобразования.|Dibujo demasiado complejo para convertir.|الرسم معقد جدًا للتحويل.
+altura × largura|height × width|hauteur × largeur|высота × ширина|alto × ancho|الارتفاع × العرض
+Verso|Back|Verso|Обратная сторона|Reverso|الوجه الخلفي
+Frente|Front|Recto|Лицевая сторона|Frente|الوجه الأمامي
+Folhas|Sheets|Feuilles|Листов|Hojas|الأوراق
+Imprima em 100%, sem ajustar à página. Confira a régua de 10 cm.|Print at 100%, without fit to page. Check the 10 cm ruler.|Imprimez à 100 %, sans ajuster à la page. Vérifiez la règle de 10 cm.|Печатайте в масштабе 100 %, без подгонки. Проверьте линейку 10 см.|Imprime al 100 %, sin ajustar a la página. Comprueba la regla de 10 cm.|اطبع بنسبة 100% دون ملاءمة للصفحة. تحقق من مسطرة 10 سم.
+Corte na linha tracejada e cole cada folha sobre a vizinha.|Cut on the dashed line and glue each sheet over its neighbor.|Coupez sur la ligne pointillée et collez chaque feuille sur la voisine.|Режьте по пунктиру и клейте каждый лист поверх соседнего.|Corta por la línea discontinua y pega cada hoja sobre la vecina.|قص عند الخط المتقطع والصق كل ورقة فوق المجاورة.
+Moldes|Patterns|Patrons|Выкройки|Patrones|الباترونات
+Peças com menos de 8 mm|Pieces under 8 mm|Pièces de moins de 8 mm|Детали меньше 8 мм|Piezas de menos de 8 mm|قطع أصغر من 8 مم
+Peças|Pieces|Pièces|Детали|Piezas|القطع
+margem de costura|seam allowance|marge de couture|припуск на шов|margen de costura|هامش الخياطة
+Linha cheia: corte. Linha tracejada: costura.|Solid line: cut. Dashed line: sew.|Trait plein : coupe. Trait pointillé : couture.|Сплошная линия: рез. Пунктир: шов.|Línea continua: corte. Línea discontinua: costura.|الخط المتصل: قص. الخط المتقطع: خياطة.
+Modelo de origem em pixels|Template made of pixels|Modèle d’origine en pixels|Исходный шаблон растровый|Plantilla de origen en píxeles|القالب الأصلي بالبكسل
+Os contornos foram redesenhados e detalhes finos podem ficar aproximados.|Outlines were redrawn and fine details may be approximate.|Les contours ont été redessinés et les détails fins peuvent être approximatifs.|Контуры перерисованы, мелкие детали могут быть приблизительными.|Los contornos se redibujaron y los detalles finos pueden ser aproximados.|أعيد رسم الحدود وقد تكون التفاصيل الدقيقة تقريبية.
+Imagem com pouca resolução|Low-resolution picture|Image de faible résolution|Низкое разрешение изображения|Imagen con poca resolución|صورة منخفضة الدقة
+Prefira 100 dpi ou mais no tamanho final.|Use 100 dpi or more at final size.|Préférez 100 dpi ou plus à la taille finale.|Лучше не менее 100 dpi в готовом размере.|Usa 100 dpi o más en el tamaño final.|يفضل 100 نقطة في البوصة أو أكثر بالحجم النهائي.
+Camadas com efeitos especiais entram como imagem, sem moldes.|Layers with special effects are printed as pictures, without patterns.|Les calques à effets spéciaux sont imprimés en image, sans patron.|Слои с особыми эффектами печатаются как изображение, без выкроек.|Las capas con efectos especiales se imprimen como imagen, sin patrones.|تُطبع الطبقات ذات التأثيرات الخاصة كصورة دون باترون.
+Fotos servem para impressão, mas não geram moldes.|Photos can be printed but do not produce patterns.|Les photos s’impriment mais ne produisent pas de patron.|Фотографии можно печатать, но выкроек из них нет.|Las fotos sirven para imprimir, pero no generan patrones.|تصلح الصور للطباعة لكنها لا تنتج باترونات.
+Textos convertidos em contornos. A gráfica não precisa da fonte.|Text converted to outlines. The print shop does not need the font.|Textes convertis en contours. L’imprimeur n’a pas besoin de la police.|Текст переведён в контуры. Типографии шрифт не нужен.|Textos convertidos en contornos. La imprenta no necesita la fuente.|حُوّلت النصوص إلى حدود. لا تحتاج المطبعة إلى الخط.
+Transparências e degradês viram cor sólida nos moldes.|Transparency and gradients become solid color in patterns.|Transparences et dégradés deviennent des couleurs unies dans les patrons.|Прозрачность и градиенты в выкройках становятся сплошным цветом.|Las transparencias y los degradados pasan a color sólido en los patrones.|تصبح الشفافية والتدرجات لونًا صلبًا في الباترونات.
+Borde, aplique ou imprima em vez de costurar.|Embroider, appliqué or print instead of sewing.|Brodez, appliquez ou imprimez au lieu de coudre.|Вышейте, наклейте или напечатайте вместо сшивания.|Borda, aplica o imprime en vez de coser.|طرّزها أو ثبّتها أو اطبعها بدل خياطتها.
+Há áreas transparentes na bandeira. Acrescente um campo de fundo.|The flag has transparent areas. Add a background field.|Le drapeau a des zones transparentes. Ajoutez un fond.|На флаге есть прозрачные области. Добавьте фоновое поле.|La bandera tiene áreas transparentes. Añade un campo de fondo.|في العلم مناطق شفافة. أضف حقل خلفية.
+Folha acima de 5 m: abra o PDF em um programa compatível com UserUnit ou use folhas menores.|Sheet over 5 m: open the PDF in software that supports UserUnit or use smaller sheets.|Feuille de plus de 5 m : ouvrez le PDF dans un logiciel compatible UserUnit ou utilisez des feuilles plus petites.|Лист больше 5 м: откройте PDF в программе с поддержкой UserUnit или возьмите листы меньше.|Hoja de más de 5 m: abre el PDF en un programa compatible con UserUnit o usa hojas menores.|ورقة أكبر من 5 م: افتح PDF ببرنامج يدعم UserUnit أو استخدم أوراقًا أصغر.
+Pronta para produzir.|Ready to produce.|Prêt pour la production.|Готово к производству.|Lista para producir.|جاهز للإنتاج.
+Tralha com ilhoses|Header with grommets|Bande avec œillets|Лента с люверсами|Vaina con ojales|شريط بحلقات معدنية
+Bainha para mastro|Pole sleeve|Fourreau pour hampe|Карман для древка|Jareta para asta|جيب للسارية
+Sem reforço|No reinforcement|Sans renfort|Без усиления|Sin refuerzo|دون تقوية
+Tamanho acabado|Finished size|Taille finie|Готовый размер|Tamaño acabado|الحجم النهائي
+Proporção|Ratio|Proportion|Пропорция|Proporción|النسبة
+Formato do pano|Cloth shape|Forme du tissu|Форма полотнища|Forma del paño|شكل القماش
+Tamanho de corte|Cut size|Taille de coupe|Размер кроя|Tamaño de corte|حجم القص
+Bainha|Hem|Ourlet|Подгиб|Dobladillo|الثنية
+Lado do mastro|Hoist side|Côté du mât|Сторона древка|Lado del asta|جهة السارية
+ilhoses|grommets|œillets|люверсы|ojales|حلقات
+Ilhoses|Grommets|Œillets|Люверсы|Ojales|الحلقات المعدنية
+esquerda|left|gauche|слева|izquierda|اليسار
+direita|right|droite|справа|derecha|اليمين
+Esquerda|Left|Gauche|Слева|Izquierda|اليسار
+Direita|Right|Droite|Справа|Derecha|اليمين
+Sangria|Bleed|Fond perdu|Вылет|Sangrado|هامش النزف
+Não imprimir|Do not print|Ne pas imprimer|Не печатать|No imprimir|عدم الطباعة
+Espelhado|Mirrored|En miroir|Зеркально|Reflejado|معكوس
+Legível|Readable|Lisible|Читаемо|Legible|مقروء
+Mastro sugerido|Suggested pole|Mât conseillé|Рекомендуемая мачта|Asta sugerida|السارية المقترحة
+Ficha técnica|Production sheet|Fiche technique|Техническая карта|Ficha técnica|بطاقة الإنتاج
+Medidas e acabamento|Measurements and finishing|Mesures et finitions|Размеры и отделка|Medidas y acabado|القياسات والتشطيب
+Cores e tecido|Colors and fabric|Couleurs et tissu|Цвета и ткань|Colores y tela|الألوان والقماش
+Área|Area|Surface|Площадь|Área|المساحة
+Arte com fotos ou efeitos: sem separação de cores.|Artwork with photos or effects: no color separation.|Dessin avec photos ou effets : pas de séparation des couleurs.|Рисунок с фото или эффектами: без разделения цветов.|Arte con fotos o efectos: sin separación de colores.|رسم بصور أو تأثيرات: دون فصل للألوان.
+Conferência|Check|Vérification|Проверка|Comprobación|التحقق
+Áreas sem margem de costura. CMYK é uma conversão simples: aprove uma amostra no tecido.|Areas exclude seam allowance. CMYK is a simple conversion: approve a fabric sample.|Surfaces sans marge de couture. Le CMJN est une conversion simple : validez un échantillon sur tissu.|Площади без припусков. CMYK пересчитан приблизительно: утвердите образец на ткани.|Áreas sin margen de costura. El CMYK es una conversión simple: aprueba una muestra en tela.|المساحات دون هامش الخياطة. تحويل CMYK تقريبي: اعتمد عينة على القماش.
+Gerado pelo Vexillum 1.2|Made with Vexillum 1.2|Créé avec Vexillum 1.2|Создано в Vexillum 1.2|Generado con Vexillum 1.2|أُنشئ باستخدام Vexillum 1.2
+Acabamento|Finishing|Finitions|Отделка|Acabado|التشطيب
+Arquivos|Files|Fichiers|Файлы|Archivos|الملفات
+Ver em 3D, em escala|View in 3D, to scale|Voir en 3D, à l’échelle|Показать в 3D, в масштабе|Ver en 3D, a escala|عرض ثلاثي الأبعاد بالمقياس
+Medida fora dos limites.|Measurement out of range.|Mesure hors limites.|Размер вне допустимых пределов.|Medida fuera de los límites.|القياس خارج الحدود.
+Use largura entre 1/20 e 20 vezes a altura.|Use a width between 1/20 and 20 times the height.|Utilisez une largeur entre 1/20 et 20 fois la hauteur.|Ширина должна быть от 1/20 до 20 высот.|Usa un ancho entre 1/20 y 20 veces la altura.|استخدم عرضًا بين 1/20 و20 ضعف الارتفاع.
+Unidade|Unit|Unité|Единица|Unidad|الوحدة
+Manter a proporção do desenho|Keep the design ratio|Conserver la proportion du dessin|Сохранять пропорцию рисунка|Mantener la proporción del diseño|الحفاظ على نسبة التصميم
+Tamanhos comuns|Common sizes|Tailles courantes|Распространённые размеры|Tamaños comunes|الأحجام الشائعة
+Brasil: panos de 45 cm de altura|Brazil: cloth widths of 45 cm|Brésil : lés de 45 cm de hauteur|Бразилия: полотна по 45 см|Brasil: paños de 45 cm de alto|البرازيل: أقمشة بارتفاع 45 سم
+As medidas em centímetros do painel Propriedades, as réguas e o medidor (R) usam este tamanho.|Real measurements in Properties, the rulers and the tape (R) use this size.|Les mesures réelles des Propriétés, les règles et le mètre (R) utilisent cette taille.|Реальные размеры в «Свойствах», линейки и рулетка (R) используют этот размер.|Las medidas reales de Propiedades, las reglas y el medidor (R) usan este tamaño.|تستخدم القياسات في الخصائص والمساطر وأداة القياس (R) هذا الحجم.
+Profundidade do recorte|Cut depth|Profondeur de la découpe|Глубина выреза|Profundidad del corte|عمق القص
+Editar o contorno com a caneta|Edit the outline with the pen|Modifier le contour à la plume|Править контур пером|Editar el contorno con la pluma|تحرير الحد بالقلم
+Para um formato livre, desenhe uma forma fechada com a caneta (P) ou o lápis (N) e escolha “Usar como formato do pano” em Propriedades.|For a free shape, draw a closed form with the pen (P) or pencil (N) and choose “Use as cloth shape” in Properties.|Pour une forme libre, dessinez une forme fermée à la plume (P) ou au crayon (N) et choisissez « Utiliser comme forme du tissu » dans Propriétés.|Для свободной формы нарисуйте замкнутую фигуру пером (P) или карандашом (N) и выберите «Сделать формой полотнища» в «Свойствах».|Para una forma libre, dibuja una figura cerrada con la pluma (P) o el lápiz (N) y elige «Usar como forma del paño» en Propiedades.|لشكل حر، ارسم شكلًا مغلقًا بالقلم (P) أو قلم الرصاص (N) ثم اختر «استخدام كشكل للقماش» في الخصائص.
+O contorno precisa ficar sobre a bandeira.|The outline must overlap the flag.|Le contour doit recouvrir le drapeau.|Контур должен находиться на флаге.|El contorno debe quedar sobre la bandera.|يجب أن يقع الحد فوق العلم.
+Formato do pano atualizado.|Cloth shape updated.|Forme du tissu mise à jour.|Форма полотнища обновлена.|Forma del paño actualizada.|تم تحديث شكل القماش.
+Ajuste os nós e use a curva como formato do pano.|Adjust the nodes, then use the curve as cloth shape.|Ajustez les nœuds, puis utilisez la courbe comme forme du tissu.|Поправьте узлы и сделайте кривую формой полотнища.|Ajusta los nodos y usa la curva como forma del paño.|اضبط العقد ثم استخدم المنحنى كشكل للقماش.
+Fixação|Attachment|Fixation|Крепление|Fijación|التثبيت
+Largura da bainha do mastro|Pole sleeve width|Largeur du fourreau|Ширина кармана для древка|Ancho de la jareta|عرض جيب السارية
+Largura da tralha|Header width|Largeur de la bande|Ширина ленты|Ancho de la vaina|عرض الشريط
+Cor da faixa do mastro|Hoist strip color|Couleur de la bande du mât|Цвет полосы у древка|Color de la franja del asta|لون شريط السارية
+Continua o desenho|Continues the design|Prolonge le dessin|Продолжает рисунок|Continúa el diseño|يواصل التصميم
+Branca|White|Blanche|Белая|Blanca|أبيض
+Bainha nas bordas|Hem on the edges|Ourlet des bords|Подгиб по краям|Dobladillo en los bordes|ثنية الحواف
+Sangria de impressão|Print bleed|Fond perdu d’impression|Вылет для печати|Sangrado de impresión|هامش نزف الطباعة
+Margem de costura dos moldes|Pattern seam allowance|Marge de couture des patrons|Припуск на шов в выкройках|Margen de costura de los patrones|هامش خياطة الباترون
+A bainha e a sangria repetem o desenho espelhado além da borda, para não aparecer fio branco depois da costura.|Hem and bleed repeat the design mirrored past the edge, so no white line shows after sewing.|L’ourlet et le fond perdu prolongent le dessin en miroir au-delà du bord, pour éviter un filet blanc après la couture.|Подгиб и вылет повторяют рисунок зеркально за краем, чтобы после шитья не было белой линии.|El dobladillo y el sangrado repiten el diseño reflejado más allá del borde, para que no aparezca una línea blanca al coser.|تكرر الثنية وهامش النزف التصميم معكوسًا خارج الحافة حتى لا يظهر خط أبيض بعد الخياطة.
+Conferindo…|Checking…|Vérification…|Проверка…|Comprobando…|جارٍ التحقق…
+Não foi possível analisar o desenho.|The design could not be analyzed.|Impossible d’analyser le dessin.|Не удалось проанализировать рисунок.|No se pudo analizar el diseño.|تعذر تحليل التصميم.
+Código do tecido ou da tinta|Fabric or ink code|Référence du tissu ou de l’encre|Код ткани или краски|Código de la tela o la tinta|رمز القماش أو الحبر
+PDF 1:1 para gráfica|1:1 PDF for print shops|PDF 1:1 pour l’imprimeur|PDF 1:1 для типографии|PDF 1:1 para imprenta|ملف PDF بمقياس 1:1 للمطبعة
+Uma página no tamanho final, vetorial, com sangria e marcas de corte|One vector page at final size, with bleed and cut marks|Une page vectorielle à la taille finale, avec fond perdu et traits de coupe|Одна векторная страница в готовом размере, с вылетом и метками реза|Una página vectorial a tamaño final, con sangrado y marcas de corte|صفحة متجهة بالحجم النهائي مع هامش نزف وعلامات قص
+PDF em folhas para montar|Tiled PDF to assemble|PDF en feuilles à assembler|PDF на листах для склейки|PDF en hojas para montar|ملف PDF على أوراق للتجميع
+Divide a bandeira em folhas numeradas, com sobreposição e mapa|Splits the flag into numbered sheets, with overlap and a map|Divise le drapeau en feuilles numérotées, avec recouvrement et plan|Делит флаг на пронумерованные листы с нахлёстом и схемой|Divide la bandera en hojas numeradas, con solape y mapa|يقسم العلم إلى أوراق مرقمة مع تداخل وخريطة
+Moldes de costura|Sewing patterns|Patrons de couture|Выкройки для шитья|Patrones de costura|باترونات الخياطة
+Um molde por cor, com linha de corte e linha de costura|One pattern per color, with cut and sewing lines|Un patron par couleur, avec lignes de coupe et de couture|Выкройка для каждого цвета с линиями реза и шва|Un patrón por color, con línea de corte y de costura|باترون لكل لون مع خط القص وخط الخياطة
+Medidas, acabamento, cores e área de tecido em A4|Measurements, finishing, colors and fabric area on A4|Mesures, finitions, couleurs et surface de tissu en A4|Размеры, отделка, цвета и площадь ткани на A4|Medidas, acabado, colores y área de tela en A4|القياسات والتشطيب والألوان ومساحة القماش على A4
+SVG em milímetros|SVG in millimeters|SVG en millimètres|SVG в миллиметрах|SVG en milímetros|ملف SVG بالمليمتر
+Vetor no tamanho real, com textos em contornos|Real-size vector, with text as outlines|Vecteur en taille réelle, textes en contours|Вектор в реальном размере, текст в контурах|Vector a tamaño real, con textos en contornos|متجه بالحجم الحقيقي مع نصوص كحدود
+DXF para plotter ou laser|DXF for plotter or laser|DXF pour traceur ou laser|DXF для плоттера или лазера|DXF para plóter o láser|ملف DXF للراسمة أو الليزر
+Contornos em milímetros, uma camada por cor|Outlines in millimeters, one layer per color|Contours en millimètres, un calque par couleur|Контуры в миллиметрах, слой на каждый цвет|Contornos en milímetros, una capa por color|حدود بالمليمتر وطبقة لكل لون
+PNG em alta resolução|High-resolution PNG|PNG haute résolution|PNG высокого разрешения|PNG en alta resolución|صورة PNG عالية الدقة
+Imagem com a densidade gravada para abrir no tamanho certo|Picture with embedded density, so it opens at the right size|Image avec densité intégrée pour s’ouvrir à la bonne taille|Изображение с записанной плотностью, открывается в нужном размере|Imagen con densidad grabada para abrirse al tamaño correcto|صورة تتضمن الكثافة لتفتح بالحجم الصحيح
+Papel para folhas e moldes|Paper for sheets and patterns|Papier des feuilles et patrons|Бумага для листов и выкроек|Papel para hojas y patrones|ورق الأوراق والباترونات
+Rolo ou medida própria|Roll or custom size|Rouleau ou mesure personnalisée|Рулон или свой размер|Rollo o medida propia|لفافة أو قياس مخصص
+Folha única (moldes)|Single sheet (patterns)|Feuille unique (patrons)|Один лист (выкройки)|Hoja única (patrones)|ورقة واحدة (باترونات)
+Largura do papel|Paper width|Largeur du papier|Ширина бумаги|Ancho del papel|عرض الورق
+Comprimento do papel|Paper length|Longueur du papier|Длина бумаги|Largo del papel|طول الورق
+Sobreposição|Overlap|Recouvrement|Нахлёст|Solape|التداخل
+Resolução do PNG|PNG resolution|Résolution du PNG|Разрешение PNG|Resolución del PNG|دقة PNG
+Encaixe: cores lado a lado|Inset: colors side by side|Assemblage : couleurs côte à côte|Встык: цвета рядом|Encaje: colores lado a lado|تركيب: ألوان متجاورة
+Aplique: formas sobrepostas|Appliqué: stacked shapes|Appliqué : formes superposées|Аппликация: фигуры внахлёст|Aplique: formas superpuestas|تطبيق: أشكال متراكبة
+Incluir bainha, tralha e sangria no SVG e no PNG|Include hem, header and bleed in SVG and PNG|Inclure ourlet, bande et fond perdu dans le SVG et le PNG|Добавить подгиб, ленту и вылет в SVG и PNG|Incluir dobladillo, vaina y sangrado en SVG y PNG|تضمين الثنية والشريط وهامش النزف في SVG وPNG
+Marcas de corte no PDF 1:1|Cut marks on the 1:1 PDF|Traits de coupe sur le PDF 1:1|Метки реза в PDF 1:1|Marcas de corte en el PDF 1:1|علامات القص في ملف PDF بمقياس 1:1
+Baixar tudo (.zip)|Download everything (.zip)|Tout télécharger (.zip)|Скачать всё (.zip)|Descargar todo (.zip)|تنزيل الكل (.zip)
+rolo|roll|rouleau|рулон|rollo|لفافة
+Preparando…|Preparing…|Préparation…|Подготовка…|Preparando…|جارٍ التحضير…
+Folhas demais. Escolha um papel maior ou reduza a bandeira.|Too many sheets. Choose larger paper or reduce the flag.|Trop de feuilles. Choisissez un papier plus grand ou réduisez le drapeau.|Слишком много листов. Возьмите бумагу больше или уменьшите флаг.|Demasiadas hojas. Elige un papel mayor o reduce la bandera.|أوراق كثيرة جدًا. اختر ورقًا أكبر أو صغّر العلم.
+Papel pequeno demais para as margens.|Paper too small for the margins.|Papier trop petit pour les marges.|Бумага слишком мала для полей.|Papel demasiado pequeño para los márgenes.|الورق أصغر من الهوامش.
+Esta arte não tem áreas de cor para moldes.|This artwork has no color areas for patterns.|Ce dessin n’a pas de zones de couleur pour les patrons.|В рисунке нет цветовых областей для выкроек.|Esta arte no tiene áreas de color para patrones.|لا يحتوي هذا الرسم على مساحات لونية للباترون.
+Imagem grande demais para o navegador. Reduza a resolução.|Picture too large for the browser. Lower the resolution.|Image trop grande pour le navigateur. Réduisez la résolution.|Изображение слишком велико для браузера. Уменьшите разрешение.|Imagen demasiado grande para el navegador. Reduce la resolución.|الصورة أكبر من قدرة المتصفح. خفّض الدقة.
+Falha ao gerar o arquivo.|The file could not be created.|Échec de la création du fichier.|Не удалось создать файл.|No se pudo generar el archivo.|تعذر إنشاء الملف.
+Bandeira em escala real|Flag at real scale|Drapeau à l’échelle réelle|Флаг в реальном масштабе|Bandera a escala real|العلم بالمقياس الحقيقي
+← Voltar|← Back|← Retour|← Назад|← Volver|← رجوع
+Lugar|Place|Lieu|Место|Lugar|المكان
+Mastro ao ar livre|Outdoor pole|Mât en extérieur|Мачта на улице|Asta al aire libre|سارية في الهواء الطلق
+Parede|Wall|Mur|Стена|Pared|جدار
+Vento|Wind|Vent|Ветер|Viento|الرياح
+Altura do mastro|Pole height|Hauteur du mât|Высота мачты|Altura del asta|ارتفاع السارية
+Salvar imagem|Save picture|Enregistrer l’image|Сохранить изображение|Guardar imagen|حفظ الصورة
+Pessoa de 1,75 m para comparação. Arraste para girar e use a roda para aproximar.|1.75 m person for comparison. Drag to rotate and use the wheel to zoom.|Personne de 1,75 m pour comparer. Faites glisser pour tourner et utilisez la molette pour zoomer.|Человек ростом 1,75 м для сравнения. Перетащите для поворота, колесо приближает.|Persona de 1,75 m para comparar. Arrastra para girar y usa la rueda para acercar.|شخص طوله 1.75 م للمقارنة. اسحب للتدوير واستخدم العجلة للتقريب.
+A visualização 3D precisa de WebGL.|The 3D view requires WebGL.|La vue 3D nécessite WebGL.|Для 3D-просмотра нужен WebGL.|La vista 3D necesita WebGL.|يتطلب العرض ثلاثي الأبعاد WebGL.
+Retangular|Rectangular|Rectangulaire|Прямоугольная|Rectangular|مستطيل
+Rabo de andorinha|Swallowtail|Queue d’aronde|Ласточкин хвост|Cola de golondrina|ذيل السنونو
+Três pontas|Three tails|Trois pointes|Три косицы|Tres puntas|ثلاثة أذيال
+Flâmula triangular|Triangular pennant|Flamme triangulaire|Треугольный вымпел|Banderín triangular|راية مثلثة
+Trapezoidal|Tapered|Trapézoïdale|Трапециевидная|Trapezoidal|شبه منحرف
+Galhardete|Burgee|Guidon|Брейд-вымпел|Gallardete|راية بحرية
+Dois galhardetes|Double pennant|Deux fanions|Двойной вымпел|Doble banderín|رايتان مثلثتان
+Estandarte com pontas|Gonfalon with tails|Gonfalon à pointes|Гонфалон с косицами|Gonfalón con puntas|راية عمودية بأذيال
+Estandarte em ponta|Pointed gonfalon|Gonfalon en pointe|Гонфалон с остриём|Gonfalón en punta|راية عمودية مدببة
+Oval|Oval|Ovale|Овал|Oval|بيضاوي
+Desenho próprio|Custom drawing|Dessin personnalisé|Свой рисунок|Diseño propio|رسم مخصص
+Curva|Curve|Courbe|Кривая|Curva|منحنى
+Imprimir ou costurar em tamanho real|Print or sew at real size|Imprimer ou coudre en taille réelle|Напечатать или сшить в реальном размере|Imprimir o coser a tamaño real|الطباعة أو الخياطة بالحجم الحقيقي
+`
+  .trim()
+  .split('\n')) {
+  const [key, ...rest] = line.split('|');
+  lexicon[key] ??= rest;
+}

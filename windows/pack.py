@@ -1,5 +1,5 @@
 """Build the offline HTML and optionally repackage an edited JSON catalog."""
-import base64,gzip,json,pathlib,sys
+import base64,gzip,json,pathlib,re,sys
 root=pathlib.Path(__file__).resolve().parent.parent
 catalog=root/'catalog.js'
 if '--unpack' in sys.argv:
@@ -14,7 +14,7 @@ if '--pack' in sys.argv:
 def read(name):
  return (root/name).read_text(encoding='utf8')
 s=read('index.html').replace('<link rel="stylesheet" href="style.css" />','<style>'+read('style.css')+'</style>')
-for name in ['vendor/fflate.js','catalog.js','translations.js','locale.js','flags.js','parts.js','symbols.js','studio.js','export.js','tools.js']:
+for name in re.findall(r'<script src="([^"]+)"></script>',s):
  code=read(name)
  assert '</script' not in code.lower()
  s=s.replace(f'<script src="{name}"></script>','<script>'+code+'</script>')

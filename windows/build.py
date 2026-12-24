@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as folder:
         (work / "WebView2.h").write_bytes(header.replace(b'"EventToken.h"', b'"eventtoken.h"'))
         (work / "WebView2Loader.dll").write_bytes(archive.read("build/native/x64/WebView2Loader.dll"))
     notices = [here / "LICENSE.txt", here / "NOTICE.txt", root / "vendor/LICENSE-fflate.txt",
-               root / "vendor/LICENSE-flag-icons.txt"]
+               root / "vendor/LICENSE-flag-icons.txt", root / "vendor/LICENSE-clipper.txt"]
     (work / "ThirdParty.txt").write_bytes(b"".join(p.read_bytes() for p in notices))
     for name in ["main.c", "app.rc", "Vexillum.ico", "Vexillum.html"]:
         shutil.copyfile(here / name, work / name)

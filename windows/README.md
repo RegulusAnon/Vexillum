@@ -2,7 +2,7 @@
 
 **[Open Vexillum online](https://regulusanon.github.io/Vexillum/en/)** · GitHub Pages
 
-Open **Symbols** and search 41 designs in seven categories. Select one to add a layer and edit its color, size and rotation. Projects with symbols require Vexillum 1.1 or later.
+Open **Symbols** and search 41 designs in seven categories. Select one to add a layer and edit its color, size and rotation. Projects with symbols require Vexillum 1.1 or later. Projects with curves or cloth shapes require 1.2.
 
 Download [Vexillum.exe](https://github.com/RegulusAnon/Vexillum/raw/refs/heads/main/downloads/Vexillum.exe) and open it on Windows 10 or 11 x64. The executable is unsigned. No installer or administrator privileges are needed.
 
@@ -18,6 +18,10 @@ python windows/build.py
 ```
 
 The script verifies the Microsoft WebView2 SDK from NuGet and outputs `downloads/Vexillum.exe`. For an offline build with Zig already installed, pass the local Microsoft.Web.WebView2.1.0.2903.40.nupkg path as the first argument. LICENSE.txt and NOTICE.txt here cover the Microsoft component. See the main README for catalog credits.
+
+## Update only the web files
+
+`python windows/repack.py` replaces the page, the notices and the version number inside the existing `downloads/Vexillum.exe`. It needs no compiler and keeps the native code unchanged. Version 1.2 was produced this way. Use `build.py` after any change to `main.c`.
 
 ## Web packaging
 

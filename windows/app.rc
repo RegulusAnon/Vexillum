@@ -3,8 +3,8 @@
 102 RCDATA "WebView2Loader.dll"
 103 RCDATA "ThirdParty.txt"
 1 VERSIONINFO
- FILEVERSION 1,1,0,0
- PRODUCTVERSION 1,1,0,0
+ FILEVERSION 1,2,0,0
+ PRODUCTVERSION 1,2,0,0
  FILEOS 0x40004
  FILETYPE 1
  BEGIN
@@ -14,10 +14,10 @@
    BEGIN
     VALUE "CompanyName", "Pantheon Team"
     VALUE "FileDescription", "Vexillum Flag Studio"
-    VALUE "FileVersion", "1.1.0"
+    VALUE "FileVersion", "1.2.0"
     VALUE "OriginalFilename", "Vexillum.exe"
     VALUE "ProductName", "Vexillum"
-    VALUE "ProductVersion", "1.1.0"
+    VALUE "ProductVersion", "1.2.0"
    END
   END
   BLOCK "VarFileInfo"

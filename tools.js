@@ -22,13 +22,16 @@ const toolDefs = {
     'M3 12 12 3l8 8-10 10zM6 2l6 6M4 12h15M20 15q-5 7 0 7t0-7Z',
   ],
   p: [
-    'Caneta poligonal',
+    'Caneta de curvas',
     'M3 21 7 7l9-3 5 5-3 9zM3 21l8-8M14 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
   ],
+  a: ['Editar nós', 'M4 19Q5 6 19 5M2 17h4v4H2zM17 3h4v4h-4zM11 13l9 4-4 1-2 4z'],
+  n: ['Lápis', 'M3 21l2-6L16 4l4 4L9 19zM14 6l4 4M5 15l4 4'],
   u: ['Formas', 'M3 4h18v16H3Z'],
   t: ['Texto', 'M4 8V4h16v4M12 4v16m-4 0h8'],
   c: ['Cortar', 'M6 2v16h16M2 6h16v16M9 15 22 2'],
   h: ['Mover tela', paths.hand],
+  r: ['Medir', paths.ruler],
   z: ['Zoom', 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l7 7M7 10h6m-3-3v6'],
 };
 const rail = $('#rail'),
@@ -47,10 +50,13 @@ const editable = () => current() && !current().locked && !current().hidden;
 const artNode = () => board.querySelector('g[data-k="' + sel + '"]');
 const inBoard = (e) => board.contains(e.target);
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-function point(e, snap = false) {
-  const box = board.getBoundingClientRect();
-  let u = clamp((e.clientX - box.left) / box.width, 0, 1),
-    v = clamp((e.clientY - box.top) / box.height, 0, 1);
+// Drawing tools may leave the flag. The cloth outline trims the result.
+const freeTools = ['p', 'a', 'n', 'r', 'b', 'e', 'u'];
+function point(e, snap = false, free = false) {
+  const box = board.getBoundingClientRect(),
+    over = free ? 4 : 0;
+  let u = clamp((e.clientX - box.left) / box.width, -over, 1 + over),
+    v = clamp((e.clientY - box.top) / box.height, -over, 1 + over);
   if (grid && snap) {
     u = Math.round(20 * u) / 20;
     v = Math.round(20 * v) / 20;
@@ -123,7 +129,7 @@ function syncRail() {
   stage.style.cursor = cursor;
   stage.dataset.tool = spaceHeld ? 'h' : tool;
   let html = '';
-  if (['b', 'e'].includes(tool))
+  if (['b', 'e', 'n'].includes(tool))
     html =
       '<span>' +
       T('Tamanho') +
@@ -163,11 +169,16 @@ function syncRail() {
       '">✓</button>';
   if (tool === 'p')
     html =
-      '<button onclick="finishPolygon()">' +
-      T('Fechar polígono') +
-      ' ↵</button><button onclick="clearPolygon()">' +
+      '<span>' +
+      T('Clique para retas, arraste para curvas') +
+      '</span><button onclick="finishPolygon()">' +
+      T('Fechar forma') +
+      ' ↵</button><button onclick="finishPolygon(false)">' +
+      T('Terminar linha') +
+      '</button><button onclick="clearPolygon()">' +
       T('Cancelar') +
       '</button>';
+  html += penBar();
   if (tool === 'c') html = T('Arraste para cortar');
   if (tool === 'l' || tool === 'm')
     html =
@@ -193,6 +204,8 @@ function chooseTool(key) {
       forward: [...forward],
     };
   if (key !== 'f') transformStart = null;
+  if (key !== 'a') nodeSel.clear();
+  if (key !== 'r') clearRuler();
   tool = key;
   pan = key === 'h';
   syncRail();
@@ -214,6 +227,8 @@ function shortcutGuide() {
     ...toolIcons.map(([k, [name]]) => [k.toUpperCase(), name]),
     ['Ctrl+T / F', 'Transformação livre'],
     ['Shift+U', 'Formas'],
+    ['Shift+R', 'Tamanho real'],
+    ['Alt / 2×', 'Canto ou curva no nó'],
     ['Ctrl+N', 'Novo projeto'],
     ['Ctrl+O', 'Abrir projeto JSON'],
     ['Ctrl+S', 'Salvar projeto JSON'],
@@ -319,10 +334,16 @@ function clearPolygon() {
   vertices = [];
   $('#trace')?.remove();
 }
-function finishPolygon() {
-  if (vertices.length < 3) return;
+function finishPolygon(closed = true) {
+  if (vertices.length < (closed ? 3 : 2)) return;
   record();
-  sel = p.layers.push(strokeLayer('poly', vertices)) - 1;
+  sel =
+    p.layers.push(
+      pathLayer(
+        [{ closed, nodes: vertices }],
+        closed ? { color: fg } : { color: fg, filled: false, line: fg, weight: brush },
+      ),
+    ) - 1;
   clearPolygon();
   refresh();
 }
@@ -405,7 +426,9 @@ function crop(a, b) {
     h = Math.abs(b[1] - a[1]),
     left = Math.min(a[0], b[0]),
     top = Math.min(a[1], b[1]);
+  if (shaped(p)) return notify(T('Volte ao pano retangular antes de cortar.'));
   const q = structuredClone(p);
+  q.real = { ...q.real, h: precise((realOf().h * h) / 600) };
   q.a = round(h);
   q.b = round(w);
   for (let l of q.layers) {
@@ -413,17 +436,7 @@ function crop(a, b) {
     l.y = round((l.y * 600 - top * 100) / h);
     l.w = round(
       l.w *
-        ([
-          'field',
-          'part',
-          'rect',
-          'h',
-          'v',
-          'triangle',
-          'chevron',
-          'd',
-          'diamond',
-        ].includes(l.type)
+        (WIDE.has(l.type)
           ? width(p) / w
           : 600 / h),
     );
@@ -467,8 +480,9 @@ stage.onpointerdown = (e) => {
   const grip = e.target.dataset.grip;
   const mode = spaceHeld || pan || e.button === 1 ? 'h' : tool;
   const g = pickLayer(e);
-  const start = point(e, ['p', 'u'].includes(mode));
-  if (!inBoard(e) && mode !== 'h' && !grip && mode !== 'v' && mode !== 'f')
+  const free = freeTools.includes(mode),
+    start = point(e, ['p', 'u', 'a', 'r'].includes(mode), free);
+  if (!inBoard(e) && mode !== 'h' && !grip && mode !== 'v' && mode !== 'f' && !free)
     return;
   if (mode === 'z') {
     scale(e.altKey ? -0.25 : 0.25);
@@ -499,16 +513,8 @@ stage.onpointerdown = (e) => {
     }
     return;
   }
-  if (mode === 'p') {
-    if (
-      vertices.length >= 3 &&
-      (distance(vertices[0], start) * board.offsetHeight) / 600 < 9
-    ) {
-      finishPolygon();
-      return;
-    }
-    vertices.push(start);
-    outline(vertices, false);
+  if (['p', 'a', 'n', 'r'].includes(mode)) {
+    penDown(e, mode, start, g);
     return;
   }
   if (mode === 'v' && g) {
@@ -590,13 +596,13 @@ function updateShape(d, pt, constrain) {
     ),
   );
   l.h = round(Math.max(0.1, Math.abs(y2 - y) / 6));
-  l.w = Math.min(500, l.w);
+  l.w = Math.min(5000, l.w);
 }
 stage.onpointermove = (e) => {
   const d = drag;
   if (!d) {
     if (tool === 'p' && vertices.length)
-      outline([...vertices, point(e, true)], false);
+      drawPen([...vertices, corner(...penPoint(e))]);
     return;
   }
   if (e.pointerId !== d.id) return;
@@ -608,7 +614,8 @@ stage.onpointermove = (e) => {
     resize();
     return;
   }
-  const pt = point(e, d.mode === 'u');
+  if (penMove(d, e)) return;
+  const pt = point(e, d.mode === 'u', freeTools.includes(d.mode));
   if (d.mode === 'l') {
     if (distance(pt, d.pts.at(-1)) > 0.8) d.pts.push(pt);
     outline(d.pts, true);
@@ -653,10 +660,10 @@ stage.onpointermove = (e) => {
       const factor = Math.hypot(u, v) / Math.max(0.1, Math.hypot(a, b));
       const free = e.shiftKey && l.type !== 'text';
       l.w = round(
-        clamp(old.w * (free ? Math.abs(u / (a || 1)) : factor), 0.1, 500),
+        clamp(old.w * (free ? Math.abs(u / (a || 1)) : factor), 0.1, 5000),
       );
       l.h = round(
-        clamp(old.h * (free ? Math.abs(v / (b || 1)) : factor), 0.1, 500),
+        clamp(old.h * (free ? Math.abs(v / (b || 1)) : factor), 0.1, 5000),
       );
     }
   } else {
@@ -665,7 +672,7 @@ stage.onpointermove = (e) => {
       else x = 0;
     }
     const snap = (v) =>
-      clamp(grid ? Math.round(v / 5) * 5 : round(v), -500, 500);
+      clamp(grid ? Math.round(v / 5) * 5 : round(v), -5000, 5000);
     l.x = snap(old.x + (x * 100) / board.offsetWidth);
     l.y = snap(old.y + (y * 100) / board.offsetHeight);
   }
@@ -676,7 +683,7 @@ function endGesture(e, cancel = false) {
   if (!d || (e && e.pointerId !== d.id)) return;
   drag = null;
   if (stage.hasPointerCapture(d.id)) stage.releasePointerCapture(d.id);
-  $('#trace')?.remove();
+  if (!['p', 'r'].includes(d.mode)) $('#trace')?.remove();
   if (cancel) {
     ({ p, sel } = d.before);
     back = d.savedBack;
@@ -698,7 +705,7 @@ function endGesture(e, cancel = false) {
     const pt = point(e);
     if (Math.abs(d.start[0] - pt[0]) > 3 && Math.abs(d.start[1] - pt[1]) > 3)
       crop(d.start, pt);
-  } else if (d.moved) refresh();
+  } else if (!penEnd(d) && d.moved) refresh();
 }
 stage.onpointerup = (e) => {
   if (drag && e.pointerId === drag.id) {
@@ -793,7 +800,7 @@ function shortcut(e) {
     if (k === 'z' || k === 'y') {
       if (vertices.length && k === 'z' && !e.shiftKey) {
         vertices.pop();
-        outline(vertices, false);
+        drawPen(vertices);
       } else if (k === 'y' || e.shiftKey) travel(forward, back);
       else travel(back, forward);
     } else if (k === 's') {
@@ -854,7 +861,11 @@ function shortcut(e) {
   }
   if (k === 'backspace' && vertices.length) {
     vertices.pop();
-    outline(vertices, false);
+    drawPen(vertices);
+    return true;
+  }
+  if ((k === 'delete' || k === 'backspace') && tool === 'a' && nodeSel.size) {
+    deleteNodes();
     return true;
   }
   if (k === 'delete' || k === 'backspace') {
@@ -874,6 +885,10 @@ function shortcut(e) {
     syncRail();
     return true;
   }
+  if (k.startsWith('arrow') && tool === 'a' && nodeSel.size) {
+    nudgeNodes(k, e.shiftKey ? 10 : 1);
+    return true;
+  }
   if (k.startsWith('arrow') && editable()) {
     let axis = k === 'arrowup' || k === 'arrowdown' ? 'y' : 'x';
     let delta =
@@ -881,8 +896,8 @@ function shortcut(e) {
     record();
     current()[axis] = clamp(
       current()[axis] + (delta * 100) / (axis === 'x' ? width(p) : 600),
-      -500,
-      500,
+      -5000,
+      5000,
     );
     refresh();
     return true;
@@ -891,6 +906,10 @@ function shortcut(e) {
     record();
     current().alpha = (+k || 10) * 10;
     refresh();
+    return true;
+  }
+  if (k === 'r' && e.shiftKey) {
+    workshop();
     return true;
   }
   if (Object.hasOwn(toolDefs, k)) {
@@ -952,7 +971,7 @@ document.addEventListener(
       !e.target.closest('#stage,#rail,#contextBar,.float,#props,dialog')
     )
       chooseTool('v');
-    if (vertices.length && !e.target.closest('#stage,#contextBar'))
+    if (vertices.length && !e.target.closest('#stage,#contextBar,.float,#rail .swatches'))
       clearPolygon();
   },
   true,
@@ -1027,4 +1046,3 @@ function eraseArea() {
   });
   refresh();
 }
-renderRail();

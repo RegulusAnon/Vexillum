@@ -1118,3 +1118,68 @@ dialog:has(#sigGrid) {width:min(880px,96vw)}
   #sigGrid {grid-template-columns:repeat(3,minmax(0,1fr));height:50dvh}
   #sigGrid svg {width:60px}
 }
+
+/* 1.2 curve tools, rulers and real-size workshop */
+.overlay {position:absolute;inset:0;overflow:visible;pointer-events:none}
+#board .overlay {width:100%;height:100%}
+#nodes, #trace.overlay {z-index:2}
+#stage .overlay#trace {stroke-dasharray:none}
+.ruler {position:absolute;top:0;left:0;pointer-events:none;z-index:1}
+#ruler-x {width:100%;height:20px;border-bottom:1px solid var(--line)}
+#ruler-y {width:20px;height:100%;border-right:1px solid var(--line)}
+#realSize {padding:6px 10px;white-space:nowrap;color:var(--accent)}
+#contextBar bdi b {flex:none;color:var(--ink)}
+label.check {display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+label.check input {width:auto;margin:0;accent-color:#907aff}
+#props h3 {margin-top:18px}
+#props > .wide {margin-top:8px}
+#props .pairs > button {margin-bottom:0;padding:8px;white-space:normal}
+input[data-real], #work input, .sceneBar input {direction:ltr}
+dialog:has(#work), dialog:has(#scene) {width:min(1040px,96vw);max-height:94dvh}
+#work {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+#workView {align-self:start;position:sticky;top:0}
+#workArt {background:var(--bg);border-radius:12px;padding:8px}
+#workArt > svg {display:block;width:100%;height:auto;max-height:44dvh}
+#workArt text {font-family:"Segoe UI",Arial,sans-serif}
+#workSize {text-align:center;font-variant-numeric:tabular-nums}
+#workSize b {color:var(--ink);font-size:15px}
+#workTabs {display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line)}
+#workTabs button {margin:0;padding:9px 11px;border-radius:8px 8px 0 0;color:var(--muted)}
+#workTabs [aria-selected=true] {color:var(--accent);box-shadow:inset 0 -2px #8872ff}
+#workBody {min-height:380px}
+.chips {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips button {margin:0;padding:7px 11px;font-weight:500;direction:ltr}
+.clothGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:16px}
+.clothGrid button {margin:0;flex-direction:column;background:var(--field);padding:11px 6px;font-size:12px;line-height:1.25}
+.clothGrid svg {width:62px;height:44px;color:var(--muted)}
+.clothGrid [aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+.clothGrid [aria-pressed=true] svg {color:var(--accent)}
+.checks {margin:0 0 18px;padding:0;list-style:none;font-size:13px;line-height:1.45}
+.checks li {padding:9px 12px;margin-bottom:6px;border-radius:8px;background:var(--field);border-inline-start:3px solid #7d8bb5}
+.checks [data-level=warn] {border-color:#e0962f}
+.checks [data-level=ok] {border-color:#2fa86a}
+.inks > div {display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:7px;font-size:13px}
+.inks i {height:26px;border-radius:6px;border:1px solid #8886}
+.inks {max-height:44dvh;overflow:auto;scrollbar-width:thin}
+.outputs {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.outputs button {margin:0;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;padding:11px 13px;justify-content:start}
+.outputs b {flex:none}
+.outputs small {line-height:1.35}
+#workBusy {min-height:1.5em;overflow-wrap:anywhere}
+#scene {display:block;width:100%;height:min(58dvh,560px);border-radius:12px;touch-action:none;cursor:grab;margin:4px 0 14px}
+.sceneBar {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1250px) {#realSize span {display:none}}
+@media (max-width:880px) {
+  #work {grid-template-columns:minmax(0,1fr)}
+  #workView {position:static}
+  #workArt > svg {max-height:26dvh}
+  .sceneBar {grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px) {
+  #realSize small {display:none}
+  .outputs {grid-template-columns:minmax(0,1fr)}
+  .ruler {display:none}
+}
+#props label.check:first-of-type {margin-top:0}
+#props .wide + label.check {margin-top:14px}
+@media (max-width:640px) {#rulers {display:none}}

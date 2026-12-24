@@ -25,6 +25,7 @@ const paths = {
   unlock: 'M5 10h14v11H5ZM8 10V7a4 4 0 018 0',
   up: 'M6 15l6-6 6 6',
   upload: 'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',
+  ruler: 'M2 16 16 2l6 6L8 22zM6 12l2 2m1-5 3 3m0-6 2 2m1-5 3 3',
   settings: 'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7ZM13 15h4v4h-4Z',
 };
 function icon(k) {
@@ -99,6 +100,7 @@ const labels = {
   ink: 'Pincel',
   poly: 'Polígono',
   part: 'Parte',
+  path: 'Curva',
 };
 const fonts = [
   'Arial',
@@ -110,6 +112,8 @@ const fonts = [
   'serif',
   'sans-serif',
 ];
+// Qualquer fonte instalada pode ser usada pelo nome.
+const fontName = /^[\p{L}\p{N} ._-]{1,60}$/u;
 // Posição em porcentagem da prancheta. Símbolos usam a altura como unidade nos dois eixos.
 function layer(type, color = gold, x = 50, y = 50, w = 30, h = w, extra = {}) {
   return {
@@ -217,6 +221,8 @@ function pathData(nodes) {
 function shape(l) {
   if (symbols.has(l.type)) return symbolArt(l.type, l.color);
   switch (l.type) {
+    case 'path':
+      return pathArt(l);
     case 'ink':
       return l.empty
         ? ''
@@ -340,7 +346,7 @@ function maskedArt(l) {
 }
 function render(q = p, edit = false, bg = '') {
   let W = round(width(q));
-  const original = !edit && pristineRaster(q);
+  const original = !edit && !shaped(q) && pristineRaster(q);
   if (original)
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" width="' +
@@ -360,29 +366,11 @@ function render(q = p, edit = false, bg = '') {
     W +
     ' 600">' +
     (bg ? '<rect width="100%" height="100%" fill="' + bg + '"/>' : '') +
+    (shaped(q) ? clothClip(q, W) : '') +
     q.layers
       .map((l, i) => {
         if (l.hidden) return '';
-        let x = round((W * l.x) / 100),
-          y = round(6 * l.y),
-          sx = round(
-            (l.w *
-              ([
-                'field',
-                'part',
-                'rect',
-                'h',
-                'v',
-                'triangle',
-                'chevron',
-                'd',
-                'diamond',
-              ].includes(l.type)
-                ? W
-                : 600)) /
-              10000,
-          ),
-          sy = round(l.h * 0.06);
+        const { x, y, sx, sy } = layerFrame(l, W);
         return (
           '<g' +
           (edit ? ' ' : '') +
@@ -394,15 +382,15 @@ function render(q = p, edit = false, bg = '') {
           ' fill="' +
           l.color +
           '" transform="translate(' +
-          x +
+          round(x) +
           ' ' +
-          y +
+          round(y) +
           ')' +
           (l.angle ? ' rotate(' + l.angle + ')' : '') +
           ' scale(' +
-          sx +
+          precise(sx) +
           ' ' +
-          sy +
+          precise(sy) +
           ')"' +
           (l.alpha !== 100 ? ' opacity="' + l.alpha / 100 + '"' : '') +
           '>' +
@@ -411,7 +399,20 @@ function render(q = p, edit = false, bg = '') {
         );
       })
       .join('') +
+    (shaped(q) ? '</g>' : '') +
     '</svg>'
+  );
+}
+function clothClip(q, W) {
+  const id = 'cloth' + ++serial;
+  return (
+    '<defs><clipPath id="' +
+    id +
+    '"><path clip-rule="evenodd" d="' +
+    curvePath(clothSubs(q.cut, W, 600)) +
+    '"/></clipPath></defs><g clip-path="url(#' +
+    id +
+    ')">'
   );
 }
 function libraryUI(models) {
@@ -642,7 +643,7 @@ function btn(k, title, fn) {
     '</i></button>'
   );
 }
-function num(k, label, min = -500, max = 500) {
+function num(k, label, min = -5000, max = 5000) {
   return (
     '<label>' +
     label +
@@ -659,6 +660,7 @@ function num(k, label, min = -500, max = 500) {
 }
 function inspector() {
   window.syncHandles?.();
+  window.syncNodes?.();
   $('#count').textContent = p.layers.length;
   $('#layers').innerHTML =
     p.layers
@@ -746,7 +748,7 @@ function inspector() {
               '"></label><label>' +
               T('Fonte') +
               '<select data-key="font">' +
-              fonts
+              [...new Set([...fonts, l.font])]
                 .map(
                   (f) =>
                     '<option ' +
@@ -804,8 +806,8 @@ function inspector() {
           num('x', 'X (%)') +
           num('y', 'Y (%)') +
           (l.type === 'text'
-            ? num('h', T('Tamanho (%)'), 1)
-            : num('w', T('Largura (%)'), 1) + num('h', T('Altura (%)'), 1)) +
+            ? num('h', T('Tamanho (%)'), 0.1)
+            : num('w', T('Largura (%)'), 0.1) + num('h', T('Altura (%)'), 0.1)) +
           num('angle', T('Rotação (°)'), -360, 360) +
           (l.type === 'star'
             ? num('points', T('Pontas'), 3, 64) +
@@ -832,6 +834,7 @@ function inspector() {
         '</button>',
     );
   }
+  if (l && !l.locked) window.studioProps?.(l);
   if (l?.cuts?.length && !l.locked)
     $('#props').insertAdjacentHTML(
       'beforeend',
@@ -919,6 +922,8 @@ function draw() {
   $('#redo').disabled = !forward.length;
   window.syncHandles?.();
   window.showArea?.();
+  window.syncNodes?.();
+  window.syncRulers?.();
 }
 function resize() {
   let w =
@@ -934,9 +939,12 @@ function resize() {
   $('#zoom').textContent = Math.round(zoom * 100) + '%';
   window.syncHandles?.();
   window.showArea?.();
+  window.syncNodes?.();
+  window.syncRulers?.();
 }
 function scale(d) {
-  zoom = clamp(zoom + d, 0.2, 5);
+  // Above 100% each step is proportional, up to 40x for fine detail.
+  zoom = clamp(zoom + d * Math.max(1, zoom), 0.2, 40);
   resize();
 }
 function fit() {
@@ -1015,8 +1023,8 @@ $('#ratio').onchange = (e) => {
 };
 function ratioChange(a, b) {
   window.clearArea?.();
-  if (b / a < 0.25 || b / a > 8)
-    return notify(T('Use largura entre ¼ e 8 vezes a altura.'));
+  if (!ratioOK(a, b))
+    return notify(T('Use largura entre 1/20 e 20 vezes a altura.'));
   record();
   p.a = a;
   p.b = b;
@@ -1124,9 +1132,9 @@ function validate(q) {
   check(
     typeof q.name === 'string' &&
       q.name.length <= 60 &&
-      [q.a, q.b].every((v) => Number.isFinite(v) && v >= 1 && v <= 10000) &&
-      q.b / q.a >= 0.25 &&
-      q.b / q.a <= 8 &&
+      ratioOK(q.a, q.b) &&
+      validCut(q.cut) &&
+      validReal(q.real) &&
       Array.isArray(q.layers),
   );
   for (let l of q.layers) {
@@ -1135,12 +1143,18 @@ function validate(q) {
         typeof l.color === 'string' &&
         Object.hasOwn(labels, l.type) &&
         /^#[a-f0-9]{6}$/i.test(l.color) &&
-        fonts.includes(l.font) &&
+        typeof l.font === 'string' &&
+        fontName.test(l.font) &&
         typeof l.text === 'string' &&
         l.text.length <= 200,
     );
     for (let k of ['x', 'y', 'w', 'h', 'angle', 'alpha', 'inner', 'points'])
-      check(Number.isFinite(l[k]) && Math.abs(l[k]) <= 500);
+      check(
+        Number.isFinite(l[k]) &&
+          Math.abs(l[k]) <= ('xywh'.includes(k) ? 5000 : 500),
+      );
+    check([l.fx, l.fy].every((v) => v === undefined || typeof v === 'boolean'));
+    if (l.type === 'path') check(validPath(l));
     check(
       typeof l.hidden === 'boolean' &&
         typeof l.locked === 'boolean' &&
