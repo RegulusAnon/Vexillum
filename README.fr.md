@@ -2,6 +2,8 @@
 
 **[Ouvrir Vexillum en ligne](https://regulusanon.github.io/Vexillum/fr/)** · GitHub Pages
 
+**Nouveau dans la 1.2 :** dessinez avec des courbes libres et passez le drapeau en taille réelle. Voir [Du dessin au tissu](#du-dessin-au-tissu) et les [nouveautés](CHANGELOG.md). Les projets avec courbes, forme de tissu ou proportion hors de ¼ à 8 exigent Vexillum 1.2.
+
 Dans **Symboles**, cherchez parmi 41 motifs répartis en sept catégories. Sélectionnez un motif pour créer un calque et régler sa couleur, sa taille et sa rotation. Ces projets nécessitent Vexillum 1.1 ou une version ultérieure.
 
 Éditeur de drapeaux avec 1 385 modèles hors ligne.
@@ -22,5 +24,15 @@ Choisissez Modèles → Modèles modifiables, puis un drapeau et Modifier le mod
 Pour un hébergement statique, conservez les dossiers et ajoutez ?lang=fr à l’adresse principale. Certains noms et licences conservent leur langue d’origine. Consultez les crédits et les conditions de chaque source avant publication.
 
 Appuyez sur **?** pour afficher les raccourcis. Sur mobile, faites défiler la barre horizontalement. F lance la transformation si le navigateur réserve Ctrl+T. Entrée valide et Échap annule. M et L délimitent une sélection. B dessine et E crée un masque réversible. G remplit un objet ou la sélection. Ctrl+J duplique, Ctrl+D désélectionne. Le presse-papiers est interne. Sur Mac, utilisez Command.
+
+## Du dessin au tissu
+
+Les outils de dessin peuvent dépasser le bord. **P** trace droites et courbes : cliquez ou faites glisser. **N** est un crayon libre qui devient une courbe modifiable. **A** modifie les nœuds : double-cliquez sur la ligne pour en créer un, sur un nœud pour alterner angle et courbe. **Convertir en courbes**, dans Propriétés, s’applique aux formes, symboles, textes et parties vectorielles. **R** mesure en taille réelle.
+
+Ouvrez **Taille réelle** (Maj+R) pour fixer hauteur et largeur en mm, cm, m, pouces ou pieds, choisir parmi dix formes de tissu ou votre propre contour, et définir ourlet, bande à œillets ou fourreau, fond perdu, marge de couture et verso. **Voir en 3D** montre le drapeau sur un mât ou un mur à côté d’une personne de 1,75 m. **Vérification** signale les problèmes et la surface de tissu de chaque couleur.
+
+Fichiers : PDF vectoriel 1:1 pour l’imprimeur, PDF en feuilles (A4 à A0, Letter, Legal, Tabloid ou rouleau), patrons par couleur, fiche technique, SVG en millimètres, DXF pour traceur ou laser et PNG avec densité intégrée.
+
+Imprimez toujours à 100 %, sans ajuster à la page, et vérifiez d’abord la règle de 10 cm. Les couleurs sont en RVB et le CMJN est une conversion simple : validez un échantillon sur tissu. Les marges initiales sont des valeurs de départ courantes. Confirmez-les avec l’imprimeur ou la personne qui coud. Les modèles PNG font environ 90 × 60 pixels : leurs contours sont redessinés et les détails fins restent approximatifs.
 
 Powered by Pantheon Team

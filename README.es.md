@@ -2,6 +2,8 @@
 
 **[Abrir Vexillum en línea](https://regulusanon.github.io/Vexillum/es/)** · GitHub Pages
 
+**Novedad en 1.2:** dibuja con curvas libres y lleva la bandera al tamaño real. Consulta [Del diseño a la tela](#del-diseño-a-la-tela) y las [novedades](CHANGELOG.md). Los proyectos con curvas, forma de paño o proporción fuera de ¼ a 8 requieren Vexillum 1.2.
+
 En **Símbolos**, busca entre 41 diseños de siete categorías. Elige uno para crear una capa y ajustar su color, tamaño y rotación. Estos proyectos requieren Vexillum 1.1 o posterior.
 
 Editor de banderas con 1385 plantillas sin conexión.
@@ -22,5 +24,15 @@ Elige Plantillas → Plantillas editables, selecciona una bandera y pulsa Editar
 Para alojamiento estático, conserva las carpetas y usa ?lang=es en la página principal. Algunos nombres y licencias mantienen su idioma original. Consulta los créditos y las condiciones de cada fuente antes de publicar.
 
 Pulsa **?** para ver los atajos. Desliza la barra en pantallas pequeñas. F inicia la transformación si el navegador reserva Ctrl+T. Intro confirma y Esc cancela. M y L seleccionan un área. B dibuja y E crea una máscara reversible. G rellena un objeto o la selección. Ctrl+J duplica y Ctrl+D deselecciona. El portapapeles es interno. En Mac usa Command.
+
+## Del diseño a la tela
+
+Las herramientas de dibujo pueden salir del borde. **P** traza rectas y curvas: haz clic o arrastra. **N** es un lápiz libre que se convierte en curva editable. **A** edita nodos: doble clic en la línea crea uno y doble clic en el nodo alterna entre esquina y curva. **Convertir en curvas**, en Propiedades, funciona con formas, símbolos, textos y partes vectoriales. **R** mide a tamaño real.
+
+Abre **Tamaño real** (Shift+R) para fijar alto y ancho en mm, cm, m, pulgadas o pies, elegir entre diez formas de paño o tu propio contorno y definir dobladillo, vaina con ojales o jareta, sangrado, margen de costura y reverso. **Ver en 3D** muestra la bandera en un asta o una pared junto a una persona de 1,75 m. **Comprobación** señala problemas y el área de tela de cada color.
+
+Archivos: PDF vectorial 1:1 para imprenta, PDF en hojas (A4 a A0, Carta, Legal, Tabloide o rollo), patrones por color, ficha técnica, SVG en milímetros, DXF para plóter o láser y PNG con densidad grabada.
+
+Imprime siempre al 100 %, sin ajustar a la página, y comprueba antes la regla de 10 cm. Los colores son RGB y el CMYK es una conversión simple: aprueba una muestra en tela. Los márgenes iniciales son valores habituales de partida. Confírmalos con quien imprima o cosa. Las plantillas PNG tienen unos 90 × 60 píxeles: sus contornos se redibujan y los detalles finos son aproximados.
 
 Powered by Pantheon Team

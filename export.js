@@ -176,7 +176,9 @@ function outName(f, bg) {
 function exportsUI() {
   show(
     T('Exportar bandeira'),
-    '<div style="height:150px;display:grid;place-items:center;background:var(--bg);overflow:hidden;border-radius:9px"><div id="mini" style="line-height:0"></div></div><p id="size"></p><label>' +
+    '<button class="border wide" onclick="workshop(\'files\')">' +
+      T('Imprimir ou costurar em tamanho real') +
+      '</button><div style="height:150px;display:grid;place-items:center;background:var(--bg);overflow:hidden;border-radius:9px"><div id="mini" style="line-height:0"></div></div><p id="size"></p><label>' +
       T('Formato e resolução') +
       '<select id="format">' +
       formats.map((f) => '<option>' + T(f[0]) + '</option>').join('') +

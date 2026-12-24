@@ -2,6 +2,8 @@
 
 **[Abrir o Vexillum online](https://regulusanon.github.io/Vexillum/pt/)** · GitHub Pages
 
+**Novo na 1.2:** desenhe com curvas livres e leve a bandeira ao tamanho real, em PDF 1:1, folhas para montar, moldes de costura, SVG em milímetros, DXF e PNG. Veja [Do desenho ao pano](#do-desenho-ao-pano) e as [novidades](CHANGELOG.md). Projetos com curvas, formato de pano ou proporção fora de ¼ a 8 exigem o Vexillum 1.2.
+
 Em **Símbolos**, pesquise 41 desenhos em sete categorias. Clique em um para criar uma camada e ajustar cor, tamanho e rotação. Projetos com símbolos exigem o Vexillum 1.1 ou posterior.
 
 Editor de bandeiras com 1.385 modelos offline.
@@ -28,12 +30,47 @@ Para servir em localhost com Python, abra o terminal na pasta extraída, execute
 ## Criar uma bandeira
 
 1. Edite o nome no cabeçalho. Em **Modelos**, escolha um desenho ou comece em branco ou transparente. Trocar o modelo substitui a composição atual e permite desfazer.
-2. Defina a proporção em **altura × largura**. Em **Livre**, cada medida aceita valores de 1 a 10.000 e a largura pode variar de ¼ até 8 vezes a altura.
+2. Defina a proporção em **altura × largura**. Em **Livre**, cada medida aceita valores de 1 a 10.000 e a largura pode variar de 1/20 até 20 vezes a altura.
 3. Adicione elementos. Um campo novo fica acima dos outros campos e abaixo das formas. Arraste no desenho ou altere X e Y em **Propriedades**. No celular, use a barra inferior para alternar entre painéis.
 4. X e Y indicam o centro do elemento em porcentagens da tela. Formas retangulares, triângulos, losangos, chevrons e listras usam largura e altura da bandeira. Para preservar a geometria, os símbolos e círculos usam a altura da bandeira como referência nos dois eixos. O tamanho do texto também é relativo à altura.
 5. Use a grade para encaixar o centro em passos de 5%. A mão move a área de trabalho. Clique no percentual para restaurar a visualização. A grade e os controles ficam fora da exportação.
 6. Selecione uma camada. Use as setas em Propriedades para reordenar, o olho para ocultar e o cadeado para impedir edições. A lista começa pela camada da frente. O seletor RGB/HSL também aceita HEX de seis dígitos.
 7. **Salvar** baixa um JSON com as imagens enviadas incorporadas e referências locais às partes dos modelos. Para reabrir arquivos com essas partes, conserve esta versão do Vexillum. Reabra por **Arquivo → Abrir projeto JSON**. O histórico local mantém até dez projetos, identificados pelo nome, com a versão mais recente de cada um. Renomeie o projeto para manter uma variante. O limite de armazenamento depende do navegador e pode ser excedido por imagens grandes. Mantenha cópias JSON, especialmente no modo privado ou ao abrir via file://.
+
+## Do desenho ao pano
+
+### Desenhar sem limites
+
+- **P, caneta de curvas.** Clique para retas e arraste para curvas. Clique no primeiro ponto ou use Enter para fechar. **Terminar linha** deixa o traço aberto. Shift prende o ângulo em passos de 15°.
+- **N, lápis.** Desenhe à mão livre. O traço é suavizado e vira uma curva editável. Termine perto do início para fechar a forma.
+- **A, editar nós.** Arraste nós e alças. Duplo clique na linha cria um nó. Duplo clique no nó alterna entre canto e curva. Alt+arrastar puxa novas alças. Delete exclui os nós selecionados.
+- **Converter em curvas**, em Propriedades, transforma formas, símbolos, textos e partes dos modelos vetoriais em curvas com nós.
+- As ferramentas de desenho podem sair da borda da bandeira. O zoom vai até 4.000%. Em Texto, qualquer fonte instalada pode ser usada pelo nome.
+
+### Definir o tamanho
+
+Abra **Tamanho real** na barra superior ou use Shift+R. Informe altura e largura em mm, cm, m, polegadas ou pés. Os tipos 1 a 7 seguem os panos de 45 cm da [Lei 5.700/1971](https://www.planalto.gov.br/ccivil_03/leis/l5700compilado.htm). As réguas, o medidor (R) e as **Medidas reais** em Propriedades passam a usar esse tamanho.
+
+- **Formato** oferece dez recortes de pano. Para um formato próprio, desenhe uma forma fechada e escolha **Usar como formato do pano**.
+- **Acabamento** define bainha, tralha com ilhoses ou bainha para mastro, sangria, margem de costura e verso espelhado ou legível.
+- **Ver em 3D** mostra a bandeira no mastro ou na parede, ao lado de uma pessoa de 1,75 m.
+- **Conferência** aponta imagens com pouca resolução, peças pequenas demais para costura e áreas transparentes, e calcula a área de tecido de cada cor.
+
+### Gerar os arquivos
+
+| Arquivo | Uso |
+| --- | --- |
+| PDF 1:1 | Gráfica. Página vetorial no tamanho final, com sangria, marcas de corte e de dobra |
+| PDF em folhas | Impressora comum. Folhas A4 a A0, Carta, Legal, Tabloide ou rolo, numeradas, com sobreposição e mapa |
+| Moldes | Costura. Um molde por cor, com linha de corte e linha de costura |
+| Ficha técnica | Medidas, acabamento, cores e área de tecido em A4 |
+| SVG em milímetros | Edição ou produção em outro programa |
+| DXF | Plotter de recorte ou laser. Unidade em milímetros, uma camada por cor |
+| PNG | Impressão ou visualização, com a densidade gravada |
+
+Imprima sempre em 100%, sem ajustar à página, e confira a régua de 10 cm antes de imprimir o restante. Os textos saem como contornos, sem depender de fontes. As cores são RGB: peça uma amostra no tecido antes da tiragem. Os valores CMYK da ficha são uma conversão simples. As margens iniciais são valores comuns de partida. Confirme as medidas com a gráfica ou com quem vai costurar.
+
+Os 553 modelos em PNG têm cerca de 90 × 60 pixels. Na produção, os contornos são redesenhados como vetores e detalhes finos ficam aproximados. Prefira um modelo SVG quando houver. Páginas acima de 5,08 m usam UserUnit, que alguns programas antigos ignoram.
 
 ## Atalhos
 
@@ -47,7 +84,9 @@ Para servir em localhost com Python, abra o terminal na pasta extraída, execute
 | Mover e transformar | V e F |
 | Pincel e borracha | B e E |
 | Conta-gotas e balde de tinta | I e G |
-| Polígono, formas e texto | P, U e T |
+| Caneta de curvas, nós e lápis | P, A e N |
+| Formas e texto | U e T |
+| Medir e abrir Tamanho real | R e Shift+R |
 | Corte, mão e zoom | C, H e Z |
 | Nova camada de pincel | Ctrl+Shift+N |
 | Exportar | Ctrl+Shift+S |
@@ -58,7 +97,7 @@ Para servir em localhost com Python, abra o terminal na pasta extraída, execute
 
 No macOS, use Command em lugar de Ctrl. Os atalhos ficam inativos durante a edição de campos.
 
-Em telas pequenas, deslize a barra de ferramentas. F abre a transformação mesmo quando o navegador reserva Ctrl+T. Arraste os cantos para redimensionar a partir do centro, use Shift para alterar as proporções ou arraste o círculo para girar. Enter confirma e Esc cancela. A tecla de espaço move a tela temporariamente. Com U, escolha a forma e arraste. Shift restringe a forma a um quadrado ou círculo. P cria segmentos retos. Conclua com Enter.
+Em telas pequenas, deslize a barra de ferramentas. F abre a transformação mesmo quando o navegador reserva Ctrl+T. Arraste os cantos para redimensionar a partir do centro, use Shift para alterar as proporções ou arraste o círculo para girar. Enter confirma e Esc cancela. A tecla de espaço move a tela temporariamente. Com U, escolha a forma e arraste. Shift restringe a forma a um quadrado ou círculo. P cria retas e curvas. Conclua com Enter.
 
 M e L delimitam o pincel, a borracha, o preenchimento e a cópia. A borracha cria uma máscara reversível na camada ativa. Sem seleção, G altera a cor de um objeto compatível. Com seleção, cria um preenchimento na área marcada. O recorte C ajusta a área do projeto sem rasterizar os componentes. A área de transferência é interna. A escala de referência usa uma altura de 600 unidades. Alguns atalhos são reservados pelo navegador. Veja tools.js para editar as combinações.
 
@@ -76,6 +115,12 @@ M e L delimitam o pincel, a borracha, o preenchimento e a cópia. A borracha cri
 - `style.css` define temas e layouts responsivos.
 - `studio.js` contém o modelo de camadas, os desenhos, os eventos e a persistência.
 - `export.js` contém a simulação de infocaixa, conversão em Canvas e geração local de ZIP.
+- `vector.js` contém as curvas, os formatos de pano e o modelo físico em milímetros.
+- `pen.js` contém a caneta, o lápis, a edição de nós, o medidor e as medidas reais.
+- `geometry.js` converte o projeto em geometria real, separa as cores e calcula bainha e sangria.
+- `pdf.js` escreve os PDFs e `production.js` monta folhas, moldes, DXF, SVG, PNG e ficha técnica.
+- `workshop.js` contém a janela Tamanho real e as réguas. `scene.js` contém a visualização 3D.
+- `vendor/clipper.js` é a biblioteca [Clipper](http://www.angusj.com), sob a licença Boost. Veja `vendor/LICENSE-clipper.txt`.
 
 Para verificar uma alteração, teste o ciclo de abrir, editar, salvar e recarregar um projeto com SVG importado. Confira a transparência do PNG, a leitura do SVG e a integridade do ZIP. Os modelos nacionais são referências visuais editáveis e não têm certificação oficial.
 
@@ -97,7 +142,7 @@ Acesse **Modelos → Modelos editáveis** ou clique em **Bandeiras**. Selecione 
 
 Clique na arte ou na lista de camadas. Renomeie a parte, ajuste a cor, posição, escala, rotação ou opacidade. Cada parte usa as dimensões da bandeira como referência. As setas mudam a ordem. O olho oculta e o cadeado bloqueia. Restaurar parte repõe a aparência e a posição originais. Use Desfazer para recuperar partes excluídas.
 
-- Vetores mantêm as formas e os grupos de detalhes. Emblemas complexos podem reunir vários traços em uma só parte. Não há edição de nós de curvas.
+- Vetores mantêm as formas e os grupos de detalhes. Emblemas complexos podem reunir vários traços em uma só parte. Use **Converter em curvas** para editar os nós.
 - Imagens PNG usam máscaras de cor. Regiões de cor semelhante podem estar juntas e mover uma delas pode expor transparência. As bordas podem apresentar pixels da cor anterior. A resolução continua sendo a original. Modelos monocromáticos ou de uma única máscara permitem alterar a cor de toda a parte e adicionar elementos.
 - Uma mesma bandeira pode representar várias entidades. Das 1.445 entradas originais, 64 foram reunidas por igualdade de pixels em duas renderizações (360 × 240 e 727 × 457), exigindo também a mesma proporção. A lista de nomes alternativos aparece em **Outros nomes** e em duplicates.csv. Os nomes originais continuam pesquisáveis e as coleções podem se sobrepor. Versões com proporções, detalhes, paletas ou estilos diferentes foram preservadas.
 - A biblioteca contém ainda 364 referências externas. Não entram na contagem dos modelos locais.
